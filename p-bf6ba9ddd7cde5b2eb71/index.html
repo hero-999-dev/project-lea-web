@@ -259,6 +259,61 @@ else's sample of the contract. Say what you checked. Explaining a concept in cha
 
 Everything else: 120 words.</pre>
 </details>
+<div class="cards" id="banner-dl">
+  <div class="card">
+    <h3>Banner ne yapıyor?</h3>
+    <ul>
+      <li><b>120 kelimelik açıklama bütçesi.</b> Kod ve veri bütçeye girmez, yalnız onların
+        hakkındaki açıklama.</li>
+      <li><b>Dolgu yok.</b> Giriş cümlesi, soruyu tekrar, kapanış özeti, "şunu belirteyim",
+        çekince ve "başka bir şey ister misin" yok. Cevap önce gelir; maddeler paragraftan iyidir.</li>
+      <li><b>Kod bir kez, eksiksiz.</b> Değişmeyen kod yeniden yapıştırılmaz; adı ve farkı söylenir.</li>
+      <li><b>İş kısaltılmaz.</b> Yazılan dosyada doğrulama, hata yakalama ve platformun temelleri
+        (bir web sayfasının viewport'u, başlığı, etiketli kontrolleri) kalır.</li>
+      <li><b>Araç döngüsü.</b> Gerekeni oku, değiştir, bir kez kontrol et, bildir. Geçmiş kontrol
+        tekrar koşulmaz, okunmuş dosya tekrar okunmaz, yapılacak çağrı anlatılmaz: fatura tur sayısıdır.</li>
+      <li><b>Sözleşme istisnası.</b> Düzeltilen kod bir sözleşme beyan ediyorsa (docstring, şartname,
+        tip) her maddesi denetlenir ve analiz sınırsızdır. Yeşil test takımı bu denetim sayılmaz.
+        Benchmark'ta zor turu 4/20'den 13/20'ye çıkaran paragraf bu.</li>
+      <li><b>Yükü küçük.</b> Oturum başına bir kez, 226 kelime. Bağımlılık, telemetri, diske yazılan
+        bir şey yok; yalnız <code>node</code> gerekir.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Eklentisiz: tek dosya</h3>
+    <p>Eklenti kurmak istemiyorsan banner'ı bir <code>SessionStart</code> kancası olarak indir.
+      Dosya yukarıdaki metni olduğu gibi basar, başka bir şey yapmaz.</p>
+    <p><button type="button" id="dl-lea">lea.js indir</button></p>
+    <p class="dim">Dosyayı <code>~/.claude/hooks/lea.js</code> olarak kaydet ve
+      <code>~/.claude/settings.json</code> dosyasına ekle (Windows'ta yolu tam ve düz eğik çizgiyle yaz, örneğin
+      <code>node C:/Users/&lt;kullanıcı&gt;/.claude/hooks/lea.js</code>):</p>
+    <pre>{
+  "hooks": {
+    "SessionStart": [
+      { "hooks": [ { "type": "command", "command": "node ~/.claude/hooks/lea.js" } ] }
+    ]
+  }
+}</pre>
+    <p class="dim">Eklentiyle birlikte kurma: banner iki kez yüklenir. Kaldırmak için bu girdiyi
+      sil. Claude Code'u yeniden başlat; ilk satır <code>LEA ACTIVE</code> ise çalışıyor.</p>
+  </div>
+</div>
+<script>
+  // Builds lea.js from the banner shown above, so the download cannot drift from the page.
+  document.getElementById('dl-lea').addEventListener('click', function () {
+    var text = document.querySelector('details.rules pre').textContent + '\n';
+    var src = '#!/usr/bin/env node\n' +
+      '// Lea v8 - a SessionStart hook. It prints the banner; Claude Code adds it to the session.\n' +
+      '// https://hero-999-dev.github.io/project-lea-web/\n' +
+      'process.stdout.write(' + JSON.stringify(text) + ');\n';
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([src], { type: 'text/javascript' }));
+    a.download = 'lea.js';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 0);
+  });
+</script>
 </section>
 
 <section id="tasarruf">
@@ -317,7 +372,7 @@ izdüşüm olmaktan çıkıp doğrudan ölçüme dayanabilir.">
     dolayısıyla hiçbir hesaptan para çıkmıyor. Tükenen şey kota. Dolar, iki config&rsquo;i
     karşılaştırmanın ortak birimi olarak duruyor: token sayıları, 205 ölçüm satırından
     türetilmiş API fiyat vektörleriyle değerlendi.
-    Güncelleme 2026-11-29 18:05 &middot; <code>python savings.py</code>
+    Güncelleme 2026-11-29 21:37 &middot; <code>python savings.py</code>
   </p>
 </section>
 <!-- SAVINGS:END -->
